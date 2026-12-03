@@ -1,0 +1,40 @@
+# ============================================================================
+# dsh-zhumo-wander — bundle patch
+# ============================================================================
+# Wander: every few hours, pick two unrelated passages from your notes,
+# collide them, think one thought, and write it to <dataDir>/thoughts/.
+# It never acts and never calls tools.
+#
+# Install:
+#   dsh plugin --profile <name> add "link:<path-to-this-package>"
+# then make sure "dsh-zhumo-wander" is listed in
+# ~/.dsh/profiles/<name>/package.json -> dsh.profile.bundles, and restart DSH.
+#
+# Config (all optional):
+#   provider    — DSH provider id (default: deepseek-account)
+#   model       — model id (default: deepseek-flash; short & stable is enough)
+#   everyHours  — how often to wander (default 3, minimum 1)
+#   dataDir     — root of your notes/memory (default: ~/.dsh/memory)
+#   sources     — list of { id, rel, label, kind, weight } overriding defaults
+#   dryRun      — true = log only, no model call, no writes
+#
+# Pairing is NOT configurable on purpose: it is a constant (PAIR_CHANCE = 1.0
+# in lib/wander.mjs). See the comment there for why.
+- insert:
+    - id: zhumo-wander
+      name: dsh-zhumo-wander
+      config:
+        provider: deepseek-account
+        model: deepseek-flash
+        everyHours: 3
+        dataDir: '~/.dsh/memory'
+        # 例：换成自己的目录结构
+        # sources:
+        #   - { id: log,    rel: 'journal/log.md', label: 'work log', kind: work,   weight: 3 }
+        #   - { id: diary,  rel: 'journal/diary',  label: 'diary',    kind: story,  weight: 4 }
+        #   - { id: notes,  rel: 'notes',          label: 'notes',    kind: work,   weight: 2 }
+        mention: true
+        mentionCooldownHours: 2.5
+        jitterMinutes: 15
+        backlogThreshold: 3
+        backlogCooldownHours: 0.5

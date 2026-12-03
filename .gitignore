@@ -1,0 +1,11 @@
+node_modules/
+# local backups and editor noise
+*.bak
+*.bak-*
+*.before-*
+_backup/
+.DS_Store
+Thumbs.db
+# logs / data produced at runtime
+*.log
+thoughts/
